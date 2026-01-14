@@ -1,0 +1,152 @@
+Stock Screening Dashboard - Project Specification
+
+================================================================================
+PROJECT OVERVIEW
+================================================================================
+A React-based dashboard application for screening and analyzing US stocks to 
+identify multi-baggers (stocks with significant growth potential). The 
+application uses Supabase as the database backend to store fundamental 
+financial data from CSV files and provides tools for comparing stock 
+performance across different time periods.
+
+================================================================================
+CORE FEATURES
+================================================================================
+
+1. NAVIGATION MENU (BURGER MENU)
+   - Burger Menu Icon: Expandable/collapsible sidebar menu
+   - Menu Options:
+     * Virtual Screener
+     * Import CSV Files
+     * Compare CSV to CSV
+
+2. DASHBOARD OVERVIEW
+   - KPI Cards Section:
+     * Last Updated Date: Displays the date when the dashboard was last 
+       updated using CSV file data
+     * Additional KPI metrics (to be defined)
+
+   - Segments/Modules:
+     * Sales
+     * Intrinsic Value
+     * EPS (Earnings Per Share)
+     * PE Ratio (Price-to-Earnings)
+     * ROC (Return on Capital)
+     * ROE (Return on Equity)
+     * Additional financial segments as needed
+
+3. STOCK DATA STRUCTURE
+   Each stock record contains fundamental financial ratios and metrics in a 
+   flat database structure:
+   - Market Cap
+   - ROC (Return on Capital)
+   - ROE (Return on Equity)
+   - Debt to Equity Ratio
+   - Intrinsic Value
+   - Sales Value
+   - Sales Growth Numbers
+   - EBITDA
+   - EPS
+   - PE Ratio
+   - Other balance sheet financial ratios
+
+4. CSV IMPORT FUNCTIONALITY
+   - Upload CSV Files: Users can upload CSV files containing stock 
+     fundamental data
+   - Date-based Data: Each CSV file represents data from a specific 
+     date/quarter
+   - Database Integration: 
+     * CSV data is automatically inserted into Supabase database
+     * Supports multiple CSV uploads (different dates/quarters)
+     * Data is stored in a flat table structure (one row per stock with 
+       all metrics)
+
+5. STOCK COMPARISON FEATURE
+   - Compare CSV to CSV: Compare stock performance between two different 
+     CSV files (e.g., previous quarter vs current quarter)
+   - Segment-based Filtering: 
+     * Filter by specific segments (Sales, EPS, PE Ratio, ROC, ROE, etc.)
+     * Shows stocks that have increased in the selected metric
+   - Detailed View:
+     * Display stock name/ticker
+     * Show previous value and current value
+     * Display percentage increase
+     * Visual representation of growth
+
+6. STOCK SCREENING & ANALYSIS
+   - Quarter-to-Quarter Analysis: Identify stocks showing consistent growth 
+     across quarters
+   - Multi-bagger Identification: Highlight stocks with significant growth 
+     potential
+   - Insights: Provide additional analytical insights and recommendations
+
+================================================================================
+TECHNICAL REQUIREMENTS
+================================================================================
+
+FRONTEND
+- Framework: React
+- UI Components: 
+  * Burger menu with expandable sidebar
+  * KPI cards
+  * Data tables/grids
+  * Charts/visualizations (for growth trends)
+  * File upload component
+
+BACKEND/DATABASE
+- Database: Supabase
+- Schema: Flat table structure (single table with all stock metrics)
+- Operations:
+  * Insert CSV data
+  * Query and filter stocks
+  * Compare data across time periods
+  * Calculate percentage changes
+
+TESTING
+- Write comprehensive test cases for:
+  * CSV import functionality
+  * Data comparison logic
+  * UI components
+  * Database operations
+  * Calculation accuracy (percentage increases, etc.)
+
+================================================================================
+USER WORKFLOW EXAMPLE
+================================================================================
+
+1. Initial Setup: Upload first CSV file with stock data -> Data inserted 
+   into Supabase
+
+2. View Dashboard: See KPI cards showing last updated date and key metrics
+
+3. Upload New Data: Upload second CSV file (different date/quarter) -> 
+   New data inserted
+
+4. Compare Data: 
+   - Click "Compare CSV to CSV"
+   - Select segment (e.g., Sales)
+   - View stocks with increased sales
+   - See percentage increase for each stock
+
+5. Screening: Use Virtual Screener to identify multi-baggers based on 
+   various criteria
+
+================================================================================
+EXAMPLE USE CASE: NVIDIA
+================================================================================
+
+- Upload NVIDIA stock data from Q1 -> Shows all fundamental ratios
+- Upload NVIDIA stock data from Q2 -> New data inserted
+- Compare Q1 vs Q2 -> See which metrics increased (Sales, EPS, etc.)
+- View percentage growth -> Identify if NVIDIA is a potential multi-bagger
+
+================================================================================
+SUCCESS CRITERIA
+================================================================================
+
+- Successfully import CSV files and store in Supabase
+- Accurately compare stock metrics across different time periods
+- Display percentage increases correctly
+- Provide intuitive UI for screening and analysis
+- Identify stocks with quarter-to-quarter growth
+- All features covered by test cases

@@ -1,0 +1,55 @@
+Stock Screening Dashboard - Executive Summary
+
+================================================================================
+WHAT IS THIS PROJECT?
+================================================================================
+A React dashboard application that helps investors identify multi-bagger 
+stocks by analyzing fundamental financial data from CSV files and comparing 
+stock performance across different quarters.
+
+================================================================================
+KEY FEATURES
+================================================================================
+
+1. NAVIGATION
+   - Burger menu with three main options:
+     * Virtual Screener
+     * Import CSV Files
+     * Compare CSV to CSV
+
+2. DASHBOARD
+   - KPI cards showing last updated date
+   - Multiple segments: Sales, Intrinsic Value, EPS, PE Ratio, ROC, ROE
+   - Visual insights on quarter-to-quarter stock growth
+
+3. DATA MANAGEMENT
+   - Upload CSV files containing stock fundamental data (market cap, ROC, 
+     ROE, debt-to-equity, intrinsic value, sales, EBITDA, etc.)
+   - Store all data in Supabase (flat table structure)
+   - Support multiple CSV uploads from different dates/quarters
+
+4. COMPARISON & ANALYSIS
+   - Compare two CSV files to identify stocks with increased metrics
+   - Filter by segments (Sales, EPS, PE, ROC, ROE)
+   - Display percentage increases
+   - Show previous vs current values
+
+5. SCREENING
+   - Identify multi-baggers (stocks with high growth potential)
+   - Quarter-to-quarter growth analysis
+   - Additional analytical insights
+
+================================================================================
+TECHNOLOGY STACK
+================================================================================
+- Frontend: React
+- Database: Supabase
+- Testing: Comprehensive test cases required
+
+================================================================================
+EXAMPLE FLOW
+================================================================================
+1. Upload Q1 stock data -> Inserted into Supabase
+2. Upload Q2 stock data -> Inserted into Supabase
+3. Compare Q1 vs Q2 -> See which stocks increased in Sales/EPS/etc.
+4. View percentage growth -> Identify potential multi-baggers

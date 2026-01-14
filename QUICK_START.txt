@@ -1,0 +1,88 @@
+QUICK START GUIDE - USA STOCKS DASHBOARD
+================================================================================
+
+Follow these steps to get your dashboard up and running:
+
+================================================================================
+STEP 1: INSTALL DEPENDENCIES
+================================================================================
+
+Open terminal in the project directory and run:
+npm install
+
+================================================================================
+STEP 2: SET UP SUPABASE
+================================================================================
+
+1. Go to https://supabase.com and create a free account
+2. Create a new project
+3. Go to SQL Editor in your Supabase dashboard
+4. Copy and paste the contents of supabase-schema.sql
+5. Run the SQL script to create the stocks table
+6. Go to Settings > API
+7. Copy your Project URL and anon/public key
+
+================================================================================
+STEP 3: CONFIGURE ENVIRONMENT VARIABLES
+================================================================================
+
+1. Create a file named .env in the root directory
+2. Add the following (replace with your actual values):
+
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key-here
+
+3. Save the file
+
+================================================================================
+STEP 4: START THE DEVELOPMENT SERVER
+================================================================================
+
+Run:
+npm run dev
+
+The dashboard will be available at: http://localhost:5173
+
+================================================================================
+STEP 5: ACCESS ON MOBILE (OPTIONAL)
+================================================================================
+
+1. Install Ngrok (see ngrok-setup.txt for details)
+2. In a new terminal, run: npm run ngrok
+3. Copy the HTTPS URL from ngrok output
+4. Open that URL on your mobile device
+
+================================================================================
+STEP 6: UPLOAD YOUR FIRST CSV
+================================================================================
+
+1. Use the sample-stock-data.csv as a reference for format
+2. Navigate to "Import CSV Files" in the dashboard
+3. Select your CSV file
+4. Choose the upload date
+5. Click "Upload to Database"
+
+================================================================================
+TIPS
+================================================================================
+
+- The dashboard is fully responsive and works great on mobile
+- You can upload multiple CSV files with different dates
+- Use "Compare CSV to CSV" to see growth between periods
+- Use "Virtual Screener" to filter and find multi-baggers
+- Check README.txt for detailed documentation
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Problem: "Cannot connect to Supabase"
+Solution: Check your .env file has correct credentials
+
+Problem: "CSV upload fails"
+Solution: Ensure your CSV has a "ticker" column
+
+Problem: "Ngrok not working"
+Solution: Make sure ngrok is installed and configured (see ngrok-setup.txt)
+
+================================================================================

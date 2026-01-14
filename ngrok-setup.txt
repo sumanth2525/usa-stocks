@@ -1,0 +1,88 @@
+NGROK SETUP INSTRUCTIONS
+================================================================================
+
+Ngrok allows you to expose your local development server to the internet,
+making it accessible from mobile devices and other devices on different networks.
+
+================================================================================
+INSTALLATION
+================================================================================
+
+1. Download Ngrok:
+   - Visit: https://ngrok.com/download
+   - Download the Windows version
+   - Extract the ngrok.exe file to a folder (e.g., C:\ngrok)
+
+2. Sign up for a free Ngrok account:
+   - Visit: https://dashboard.ngrok.com/signup
+   - Create a free account
+   - Get your authtoken from the dashboard
+
+3. Configure Ngrok:
+   - Open PowerShell or Command Prompt
+   - Run: ngrok config add-authtoken YOUR_AUTH_TOKEN
+   - Replace YOUR_AUTH_TOKEN with your actual token
+
+================================================================================
+USAGE
+================================================================================
+
+Method 1: Using npm script (Recommended)
+----------------------------------------
+1. Start the development server:
+   npm run dev
+
+2. In a new terminal, run:
+   npm run ngrok
+
+3. Ngrok will provide a public URL (e.g., https://abc123.ngrok.io)
+4. Use this URL on your mobile device to access the dashboard
+
+Method 2: Manual Ngrok command
+------------------------------
+1. Start the development server:
+   npm run dev
+
+2. In a new terminal, run:
+   ngrok http 5174
+
+3. Copy the HTTPS URL from the ngrok output
+4. Access the dashboard on mobile using that URL
+
+================================================================================
+MOBILE ACCESS
+================================================================================
+
+1. Make sure your development server is running (npm run dev)
+2. Start ngrok (npm run ngrok)
+3. Copy the HTTPS URL from ngrok (e.g., https://abc123.ngrok.io)
+4. Open this URL on your mobile device's browser
+5. The dashboard will be accessible and optimized for mobile viewing
+
+================================================================================
+IMPORTANT NOTES
+================================================================================
+
+- The free ngrok plan provides a random URL that changes each time you restart
+- For a fixed URL, you need a paid ngrok plan
+- Keep both the dev server and ngrok running while testing
+- The dashboard is already optimized for mobile with responsive design
+- Use HTTPS URL (not HTTP) for better security and compatibility
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Issue: "ngrok not found"
+Solution: Add ngrok to your system PATH or use full path to ngrok.exe
+
+Issue: "Port 5174 already in use"
+Solution: Change the port in vite.config.js or stop the process using port 5174
+
+Issue: "Connection refused on mobile"
+Solution: 
+  - Make sure both dev server and ngrok are running
+  - Use the HTTPS URL (not HTTP)
+  - Check firewall settings
+
+================================================================================

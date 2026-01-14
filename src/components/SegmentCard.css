@@ -1,0 +1,78 @@
+.segment-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 4px var(--shadow);
+}
+
+.segment-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--segment-color);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.segment-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px var(--shadow);
+  border-color: var(--segment-color);
+}
+
+.segment-card:hover::before {
+  transform: scaleX(1);
+}
+
+.segment-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.segment-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.segment-arrow {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: var(--text-secondary);
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+  opacity: 0;
+}
+
+.segment-card:hover .segment-arrow {
+  opacity: 1;
+  color: var(--segment-color);
+  transform: translateX(4px);
+}
+
+@media (max-width: 768px) {
+  .segment-card {
+    padding: 1rem;
+  }
+
+  .segment-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .segment-name {
+    font-size: 0.9rem;
+  }
+}
